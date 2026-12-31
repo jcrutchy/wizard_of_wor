@@ -1,0 +1,63 @@
+import { createGame } from "./game.js";
+
+window.addEventListener("DOMContentLoaded", () => {
+    const byId = (id) => document.getElementById(id);
+
+    const game = createGame({
+        canvas: byId("game-canvas"),
+        stageContainer: byId("stage-container"),
+        modeBadge: byId("mode-badge"),
+        hudThemeSelect: byId("hud-theme-select"),
+        muteBtn: byId("mute-btn"),
+        pauseBtn: byId("pause-btn"),
+        menuBtn: byId("menu-btn"),
+        fullscreenBtn: byId("fullscreen-btn"),
+        mainMenuOverlay: byId("main-menu-overlay"),
+        start1pBtn: byId("start-1p-btn"),
+        start2pBtn: byId("start-2p-btn"),
+        menuRulesetSelect: byId("menu-ruleset-select"),
+        menuMazeModeSelect: byId("menu-maze-mode-select"),
+        menuThemeSelect: byId("menu-theme-select"),
+        openSettingsBtn: byId("open-settings-btn"),
+        openControlsBtn: byId("open-controls-btn"),
+        openScoresBtn: byId("open-scores-btn"),
+        settingsOverlay: byId("settings-overlay"),
+        settingLives: byId("setting-lives"),
+        settingFriendlyFire: byId("setting-friendly-fire"),
+        settingAudioProfile: byId("setting-audio-profile"),
+        settingMasterVol: byId("setting-master-vol"),
+        settingSfxVol: byId("setting-sfx-vol"),
+        settingMusicVol: byId("setting-music-vol"),
+        closeSettingsBtn: byId("close-settings-btn"),
+        controlsOverlay: byId("controls-overlay"),
+        ctrlP1Fire: byId("ctrl-p1-fire"),
+        ctrlP2Fire: byId("ctrl-p2-fire"),
+        rebindP1FireBtn: byId("rebind-p1-fire-btn"),
+        rebindP2FireBtn: byId("rebind-p2-fire-btn"),
+        rebindHint: byId("rebind-hint"),
+        resetControlsBtn: byId("reset-controls-btn"),
+        closeControlsBtn: byId("close-controls-btn"),
+        scoresOverlay: byId("scores-overlay"),
+        scoresTabClassic: byId("scores-tab-classic"),
+        scoresTabEnhanced: byId("scores-tab-enhanced"),
+        highScoreList: byId("high-score-list"),
+        clearScoresBtn: byId("clear-scores-btn"),
+        closeScoresBtn: byId("close-scores-btn"),
+        pauseOverlay: byId("pause-overlay"),
+        pauseReasonText: byId("pause-reason-text"),
+        pauseThemeSelect: byId("pause-theme-select"),
+        pauseMasterVol: byId("pause-master-vol"),
+        resumeBtn: byId("resume-btn"),
+        pauseRestartBtn: byId("pause-restart-btn"),
+        pauseMenuBtn: byId("pause-menu-btn"),
+        gameoverOverlay: byId("gameover-overlay"),
+        gameoverSummary: byId("gameover-summary"),
+        gameoverRetryBtn: byId("gameover-retry-btn"),
+        gameoverMenuBtn: byId("gameover-menu-btn"),
+        hudP1Info: byId("hud-p1-info"),
+        hudP2Info: byId("hud-p2-info"),
+        hudStageInfo: byId("hud-stage-info")
+    });
+
+    game.start();
+});

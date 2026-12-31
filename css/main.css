@@ -1,0 +1,320 @@
+:root {
+    --bg-outer: #08080c;
+    --bg-panel: #14141f;
+    --border-panel: #2b2b44;
+    --text-primary: #e8e8f0;
+    --text-muted: #9a9ab5;
+    --accent: #706deb;
+    --card-bg: rgba(12, 12, 22, 0.94);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    font-family: "Courier New", Courier, monospace;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+#top-bar,
+#status-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background-color: var(--bg-panel);
+    border-color: var(--border-panel);
+    border-style: solid;
+    font-size: 13px;
+}
+
+#top-bar {
+    border-width: 0 0 1px 0;
+}
+
+#status-bar {
+    border-width: 1px 0 0 0;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.title-group h1 {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.phase-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.control-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+}
+
+select,
+button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 10px;
+    background: #1f1f30;
+    color: var(--text-primary);
+    border: 1px solid #3c3c5c;
+    cursor: pointer;
+}
+
+button:hover,
+select:hover {
+    border-color: var(--accent);
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: #080810;
+    font-weight: bold;
+    border-color: #ffffff44;
+}
+
+#stage-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+#canvas-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+#game-canvas {
+    display: block;
+    background-color: #000000;
+    border: 2px solid var(--accent);
+}
+
+.overlay-backdrop {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.78);
+    line-height: 1.4;
+    padding: 12px;
+    z-index: 10;
+}
+
+.overlay-backdrop.hidden {
+    display: none;
+}
+
+.menu-card {
+    width: min(460px, 95vw);
+    max-height: 92%;
+    overflow-y: auto;
+    background: var(--card-bg);
+    border: 2px solid var(--accent);
+    padding: 18px 22px;
+    text-align: center;
+}
+
+.menu-title {
+    margin: 0 0 4px 0;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.menu-subtitle {
+    margin: 0 0 14px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.menu-section {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.menu-grid,
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 14px;
+}
+
+.menu-grid label,
+.settings-list label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.checkbox-row {
+    justify-content: flex-start !important;
+}
+
+.controls-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: left;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.controls-columns h4 {
+    margin: 0 0 6px 0;
+    color: var(--accent);
+}
+
+.menu-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.score-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.tab-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.score-list {
+    text-align: left;
+    padding-left: 22px;
+    margin: 0 0 14px 0;
+    font-size: 12px;
+    min-height: 90px;
+}
+
+.score-list li {
+    margin-bottom: 4px;
+}
+
+.muted-note {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 6px 0 12px 0;
+}
+```
+
+#### `css/themes.css`
+```css
+body.theme-classic-c64 {
+    --bg-outer: #050508;
+    --bg-panel: #10101a;
+    --border-panel: #2e2c9b;
+    --accent: #706deb;
+}
+
+body.theme-classic-c64 #game-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border-color: #2e2c9b;
+}
+
+body.theme-neon-arcade {
+    --bg-outer: #04010a;
+    --bg-panel: #0d061c;
+    --border-panel: #b300ff;
+    --accent: #00f5ff;
+}
+
+body.theme-neon-arcade #game-canvas {
+    border-color: #00f5ff;
+    box-shadow: 0 0 22px rgba(0, 245, 255, 0.25);
+}
+
+body.theme-modern-pixel {
+    --bg-outer: #0e1017;
+    --bg-panel: #1b1f2e;
+    --border-panel: #4f6d9a;
+    --accent: #ffd166;
+}
+
+body.theme-modern-pixel #game-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border-color: #4f6d9a;
+}
+
+body.theme-vector-arcade {
+    --bg-outer: #000402;
+    --bg-panel: #041008;
+    --border-panel: #29ff7a;
+    --accent: #29ff7a;
+}
+
+body.theme-vector-arcade #game-canvas {
+    border-color: #29ff7a;
+    box-shadow: 0 0 16px rgba(41, 255, 122, 0.2);
+}
+
+body.theme-sci-fi {
+    --bg-outer: #060b10;
+    --bg-panel: #101c26;
+    --border-panel: #38a3d1;
+    --accent: #4cc9f0;
+}
+
+body.theme-sci-fi #game-canvas {
+    border-color: #38a3d1;
+}
