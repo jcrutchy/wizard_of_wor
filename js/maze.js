@@ -53,7 +53,7 @@ export const CLASSIC_MAZES = Object.freeze([
         horizontalWalls: [
             [1, 3, 5, 7, 9],
             [2, 4, 6, 8],
-            [1, 3, 5, 7, 9],
+            [1, 3, 7, 9],
             [0, 2, 4, 6, 8, 10],
             [1, 3, 7, 9]
         ],
@@ -74,9 +74,9 @@ export const CLASSIC_MAZES = Object.freeze([
             [3, 6]
         ],
         horizontalWalls: [
-            [0, 2, 5, 8, 10],
+            [0, 2, 8, 10],
             [1, 3, 7, 9],
-            [0, 4, 5, 6, 10],
+            [0, 4, 6, 10],
             [2, 3, 7, 8],
             [1, 4, 6, 9]
         ],
@@ -120,11 +120,11 @@ export const CLASSIC_MAZES = Object.freeze([
             [2, 7]
         ],
         horizontalWalls: [
-            [3, 4, 5, 6, 7],
+            [4, 5, 6],
             [0, 10],
             [],
             [0, 10],
-            [3, 4, 5, 6, 7]
+            [4, 5, 6]
         ],
         ...DEFAULT_SPAWNS
     },
@@ -193,11 +193,9 @@ export function generateRandomMaze(stageNumber, rng) {
     const height = MAZE_ROWS;
     const escapeDoorRow = 2;
 
-    // Start with all interior walls present, then carve a symmetric spanning tree + loops.
     const hOpen = Array.from({ length: height - 1 }, () => Array(width).fill(false));
     const vOpen = Array.from({ length: height }, () => Array(width - 1).fill(false));
 
-    // Carve left half (cols 0..5) and mirror to right half (cols 5..10).
     const halfCols = 6;
     const visited = Array.from({ length: height }, () => Array(halfCols).fill(false));
 
@@ -209,7 +207,6 @@ export function generateRandomMaze(stageNumber, rng) {
             { dc: 0, dr: 1 },
             { dc: -1, dr: 0 }
         ];
-        // Fisher-Yates shuffle with rng
         for (let i = dirs.length - 1; i > 0; i--) {
             const j = rng.nextInt(0, i + 1);
             [dirs[i], dirs[j]] = [dirs[j], dirs[i]];
@@ -240,7 +237,6 @@ export function generateRandomMaze(stageNumber, rng) {
 
     carve(0, 0);
 
-    // Ensure center column connects across col 4|5 and 5|6 at multiple rows and add arcade loops.
     const extraOpenings = stageNumber >= 8 ? 18 : 11;
     for (let i = 0; i < extraOpenings; i++) {
         if (rng.next() < 0.5) {
