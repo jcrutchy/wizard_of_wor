@@ -1,0 +1,60 @@
+body.theme-classic-c64 {
+    --bg-outer: #050508;
+    --bg-panel: #10101a;
+    --border-panel: #2e2c9b;
+    --accent: #706deb;
+}
+
+body.theme-classic-c64 #game-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border-color: #2e2c9b;
+}
+
+body.theme-neon-arcade {
+    --bg-outer: #04010a;
+    --bg-panel: #0d061c;
+    --border-panel: #b300ff;
+    --accent: #00f5ff;
+}
+
+body.theme-neon-arcade #game-canvas {
+    border-color: #00f5ff;
+    box-shadow: 0 0 22px rgba(0, 245, 255, 0.25);
+}
+
+body.theme-modern-pixel {
+    --bg-outer: #0e1017;
+    --bg-panel: #1b1f2e;
+    --border-panel: #4f6d9a;
+    --accent: #ffd166;
+}
+
+body.theme-modern-pixel #game-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border-color: #4f6d9a;
+}
+
+body.theme-vector-arcade {
+    --bg-outer: #000402;
+    --bg-panel: #041008;
+    --border-panel: #29ff7a;
+    --accent: #29ff7a;
+}
+
+body.theme-vector-arcade #game-canvas {
+    border-color: #29ff7a;
+    box-shadow: 0 0 16px rgba(41, 255, 122, 0.2);
+}
+
+body.theme-sci-fi {
+    --bg-outer: #060b10;
+    --bg-panel: #101c26;
+    --border-panel: #38a3d1;
+    --accent: #4cc9f0;
+}
+
+body.theme-sci-fi #game-canvas {
+    border-color: #38a3d1;
+}

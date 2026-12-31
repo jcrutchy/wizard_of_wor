@@ -1052,6 +1052,11 @@ Update/create the following complete files in your `wizard-of-wor/` directory:
 
 ```
 
+#### `css/themes.css`
+```css
+
+```
+
 #### `js/config.js`
 ```js
 
